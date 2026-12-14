@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nile Breeze Grill — Waterfront Charcoal &amp; Sunset Gastronomy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            canvas: 'var(--color-bg)',
+            ink: 'var(--color-text)',
+            ember: 'var(--color-accent)',
+            sand: 'var(--color-secondary)',
+            charcoal: '#141413',
+            borderline: 'var(--color-border)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --color-bg: #F8F6F0;
+      --color-text: #191817;
+      --color-secondary: #877158;
+      --color-accent: #C3562E;
+      --color-border: rgba(25, 24, 23, 0.12);
+      --color-card-bg: rgba(255, 255, 255, 0.72);
+    }
+    [data-theme="midnight"] {
+      --color-bg: #0F1113;
+      --color-text: #F3F1EC;
+      --color-secondary: #A3917B;
+      --color-accent: #E07A5F;
+      --color-border: rgba(243, 241, 236, 0.14);
+      --color-card-bg: rgba(24, 27, 30, 0.85);
+    }
+    [data-theme="terracotta"] {
+      --color-bg: #F3ECE6;
+      --color-text: #201815;
+      --color-secondary: #96614D;
+      --color-accent: #A83E20;
+      --color-border: rgba(32, 24, 21, 0.15);
+      --color-card-bg: rgba(255, 250, 247, 0.8);
+    }
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      transition: background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .font-feature-editorial {
+      font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
+    }
+    .progress-bar-fill {
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    .editorial-grid {
+      background-image: linear-gradient(to right, var(--color-border) 1px, transparent 1px);
+      background-size: 25% 100%;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ember selection:text-white relative">
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="progress-track" class="fixed top-0 left-0 w-full h-[3px] z-50 bg-black/5 pointer-events-none">
+    <div id="progress-bar" class="h-full bg-ember progress-bar-fill transition-transform duration-75"></div>
+  </div>
+
+  <!-- Announcement / Editorial Header Ribbon -->
+  <div class="border-b border-borderline py-2 px-6 text-xs uppercase tracking-[0.25em] flex justify-between items-center text-sand font-medium">
+    <span class="hidden sm:inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> OPEN TODAY • 12:00 PM – 12:00 AM</span>
+    <span class="mx-auto sm:mx-0 text-center">CORNICHE EL NILE, MAADI — ISSUE VOL. 24</span>
+    <div class="flex items-center gap-3">
+      <span class="text-[11px] lowercase opacity-70 hidden md:inline">palette:</span>
+      <button onclick="setTheme('alabaster')" class="w-3.5 h-3.5 rounded-full border border-black/20 bg-[#F8F6F0]" title="Alabaster Ivory"></button>
+      <button onclick="setTheme('midnight')" class="w-3.5 h-3.5 rounded-full border border-white/20 bg-[#0F1113]" title="Nile Midnight"></button>
+      <button onclick="setTheme('terracotta')" class="w-3.5 h-3.5 rounded-full border border-black/20 bg-[#C3562E]" title="Ember Terracotta"></button>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-canvas/80 border-b border-borderline transition-colors duration-500">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 text-ink group">
+        <div class="transition-transform duration-300 group-hover:scale-105">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 40" class="w-32 h-9 fill-none stroke-current">
+            <path d="M10 28C10 18 20 8 32 8C38 8 43 11 46 15C49 11 54 8 60 8C72 8 82 18 82 28" stroke-width="1.8" stroke-miterlimit="10"/>
+            <path d="M4 28H88" stroke-width="1.8"/>
+            <path d="M16 32H76" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+            <circle cx="46" cy="8" r="2.5" class="fill-current"/>
+            <text x="96" y="22" font-family="serif" font-size="14" font-weight="600" letter-spacing="0.14em" class="fill-current stroke-none">NILE</text>
+            <text x="96" y="32" font-family="sans-serif" font-size="7" letter-spacing="0.22em" class="fill-current stroke-none opacity-70">BREEZE</text>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Editorial Menu Links -->
+      <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-[0.2em] font-semibold">
+        <a href="#concept" class="hover:text-ember transition-colors">Atmosphere</a>
+        <a href="#tasting-menu" class="hover:text-ember transition-colors">Charcoal Menu</a>
+        <a href="#experience-builder" class="hover:text-ember transition-colors">Table Concierge</a>
+        <a href="#contact" class="hover:text-ember transition-colors">Corniche Address</a>
+      </nav>
+
+      <!-- Direct Call / Reservation Action -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+201024889120" class="p-2.5 rounded-full border border-borderline hover:border-ember transition-colors text-ink" title="Call +201024889120">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+        </a>
+        <a href="https://wa.me/201024889120?text=Hello%20Nile%20Breeze%20Grill,%20I%20would%20like%20to%20reserve%20a%20Nile-view%20table" target="_blank" rel="noopener" class="px-5 py-2.5 bg-ink text-canvas hover:bg-ember transition-colors rounded-none text-xs font-semibold uppercase tracking-[0.18em] flex items-center gap-2">
+          <span>Book Table</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section : Magazine Cover Layout -->
+  <section class="relative min-h-[90vh] flex flex-col justify-between border-b border-borderline overflow-hidden pt-8 pb-12">
+    <div class="max-w-7xl mx-auto px-6 w-full flex-1 flex flex-col justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        
+        <div class="lg:col-span-8 space-y-6">
+          <div class="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-sand font-semibold">
+            <span class="h-[1px] w-8 bg-sand"></span>
+            Maadi Waterfront Gastronomy
+          </div>
+          <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.95] font-light font-feature-editorial">
+            Where River Mist <br/>
+            Meets <span class="italic font-normal text-ember">Smoked Oak</span> &amp; Fire.
+          </h1>
+          <p class="text-sm sm:text-base max-w-xl text-ink/75 leading-relaxed font-light">
+            Perched along Corniche El Nile, Maadi, Nile Breeze Grill marries primal embers, heirloom marinades, and uninterrupted river vistas for leisurely Cairo golden hours.
+          </p>
+          <div class="pt-4 flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-wider">
+            <a href="#experience-builder" class="px-8 py-4 bg-ember text-white hover:bg-ink transition-all duration-300 flex items-center gap-3 shadow-lg shadow-ember/10">
+              <span>Curate Your Table</span>
+              <i data-lucide="compass" class="w-4 h-4"></i>
+            </a>
+            <a href="#tasting-menu" class="px-8 py-4 border border-borderline hover:border-ink transition-colors flex items-center gap-2">
+              <span>Browse Seasonal Grills</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Editorial Meta Badge Card -->
+        <div class="lg:col-span-4 border-l border-borderline lg:pl-8 space-y-6">
+          <div class="relative aspect-[4/5] overflow-hidden bg-black/5 border border-borderline group">
+            <img 
+              src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" 
+              alt="Prime Nile Waterfront Smoked Cut" 
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter contrast-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-white p-3">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-sand/80">Chef Selection</p>
+              <p class="font-serif text-xl italic">Lamb Chops &amp; Smoked Rosemary Tahini</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 text-xs uppercase tracking-widest pt-2">
+            <div>
+              <span class="block text-sand text-[10px]">LOCATION</span>
+              <span class="font-medium">Corniche El Nile</span>
+            </div>
+            <div>
+              <span class="block text-sand text-[10px]">ATMOSPHERE</span>
+              <span class="font-medium">Open Air Terrace</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- River Metronome Ticker -->
+    <div class="max-w-7xl mx-auto px-6 w-full pt-10 mt-8 border-t border-borderline/60 flex flex-wrap items-center justify-between text-xs text-sand uppercase tracking-[0.16em]">
+      <span>Fresh Catch &amp; Prime Butchery Daily</span>
+      <span>Authentic Charcoal • Zero Propane</span>
+      <span>Sunset Hour: 05:45 PM</span>
+      <span class="text-ember font-semibold">Maadi Resident Valet Available</span>
+    </div>
+  </section>
+
+  <!-- Concept Narrative / Editorial Double Page Spread -->
+  <section id="concept" class="py-24 border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-ember">Philosophy of the Hearth</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light leading-tight font-feature-editorial">
+            "We do not rush the coals. The river commands the pace."
+          </h2>
+          <div class="space-y-4 text-sm text-ink/80 leading-relaxed font-light">
+            <p>
+              Nile Breeze Grill was conceived as an unhurried sanctuary on the Maadi Corniche. Here, ancient Egyptian grilling rituals converge with contemporary Mediterranean refinement.
+            </p>
+            <p>
+              Each cut is dry-aged, marinated in sun-dried citrus and wild herbs, then seared over fragrant local fruitwood and volcanic charcoal to impart an irreplaceable delicate smokiness.
+            </p>
+          </div>
+          <div class="pt-4 flex items-center gap-6 border-t border-borderline">
+            <div>
+              <span class="font-serif text-3xl font-semibold">100%</span>
+              <span class="block text-[10px] uppercase tracking-wider text-sand">Citrus Wood Charcoal</span>
+            </div>
+            <div class="w-px h-8 bg-borderline"></div>
+            <div>
+              <span class="font-serif text-3xl font-semibold">180°</span>
+              <span class="block text-[10px] uppercase tracking-wider text-sand">Panoramic Nile Panorama</span>
+            </div>
+            <div class="w-px h-8 bg-borderline"></div>
+            <div>
+              <span class="font-serif text-3xl font-semibold">12h</span>
+              <span class="block text-[10px] uppercase tracking-wider text-sand">Slow Braise &amp; Smoke</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Mood / Setting Showcase -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="relative aspect-[3/4] bg-neutral-200 overflow-hidden border border-borderline group">
+            <img 
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=900&auto=format&fit=crop" 
+              alt="Waterfront dining terrace" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+              <span class="text-[10px] uppercase tracking-widest text-sand">Terrace Tier</span>
+              <h3 class="font-serif text-2xl">Nile Breeze Promenade</h3>
+              <p class="text-xs text-white/70 font-light mt-1">Front-row sunset seating caressed by the Maadi evening draught.</p>
+            </div>
+          </div>
+          <div class="relative aspect-[3/4] bg-neutral-200 overflow-hidden border border-borderline group sm:translate-y-8">
+            <img 
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=900&auto=format&fit=crop" 
+              alt="Charcoal grill hearth" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+              <span class="text-[10px] uppercase tracking-widest text-sand">The Kitchen</span>
+              <h3 class="font-serif text-2xl">Open Fire Roastery</h3>
+              <p class="text-xs text-white/70 font-light mt-1">Live display of skewered ribeye, kofta baladi, and whole sea bass.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Editorial Tasting Menu -->
+  <section id="tasting-menu" class="py-24 border-b border-borderline bg-canvas">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sand">Curated Gastronomy</span>
+          <h2 class="font-serif text-4xl sm:text-6xl font-light mt-2">The Seasonal Card</h2>
+        </div>
+        <!-- Category Switcher Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-borderline pb-2">
+          <button onclick="filterMenu('grills')" id="btn-grills" class="menu-tab-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink border-b-2 border-ember transition-colors">Prime Grills</button>
+          <button onclick="filterMenu('mezze')" id="btn-mezze" class="menu-tab-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider text-sand hover:text-ink border-b-2 border-transparent transition-colors">Cold &amp; Hot Mezze</button>
+          <button onclick="filterMenu('seafood')" id="btn-seafood" class="menu-tab-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider text-sand hover:text-ink border-b-2 border-transparent transition-colors">Nile &amp; Sea</button>
+          <button onclick="filterMenu('elixirs')" id="btn-elixirs" class="menu-tab-btn px-4 py-2 text-xs font-semibold uppercase tracking-wider text-sand hover:text-ink border-b-2 border-transparent transition-colors">Elixirs &amp; Sweets</button>
+        </div>
+      </div>
+
+      <!-- Menu Items List -->
+      <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+        <!-- Dynamic elements rendered via JS -->
+      </div>
+
+      <div class="mt-16 p-8 border border-borderline bg-black/[0.02] flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="space-y-1 text-center sm:text-left">
+          <p class="font-serif text-xl italic">Allergies, Private Banquet, or Special Cuts?</p>
+          <p class="text-xs text-sand uppercase tracking-wider">Our butcher can prepare bespoke Tomahawk and Whole Lamb orders with 24h notice.</p>
+        </div>
+        <a href="https://wa.me/201024889120?text=Hello%20Chef,%20I%20have%20a%20special%20menu%20request%20for%20Nile%20Breeze%20Grill" class="px-6 py-3 border border-ink text-xs font-semibold uppercase tracking-widest hover:bg-ink hover:text-canvas transition-colors whitespace-nowrap">
+          Consult The Chef
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Table & Sunset Dining Concierge Estimator -->
+  <section id="experience-builder" class="py-24 border-b border-borderline relative bg-black/[0.015]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-ember">Digital Maitre D'</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-light">Bespoke Sunset Table Concierge</h2>
+        <p class="text-sm text-sand leading-relaxed">Configure your ideal waterfront evening, calculate estimated investment, and reserve instantly via WhatsApp.</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-canvas border border-borderline p-6 sm:p-12 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          
+          <!-- Left: Selections -->
+          <div class="space-y-6">
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-sand mb-2 font-medium">1. Number of Guests</label>
+              <div class="flex items-center border border-borderline">
+                <button onclick="adjustGuests(-1)" class="w-12 h-11 flex items-center justify-center hover:bg-black/5 text-ink font-semibold">-</button>
+                <span id="guest-count" class="flex-1 text-center font-serif text-xl font-semibold">2 Guests</span>
+                <button onclick="adjustGuests(1)" class="w-12 h-11 flex items-center justify-center hover:bg-black/5 text-ink font-semibold">+</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-sand mb-2 font-medium">2. Seating Zone</label>
+              <div class="grid grid-cols-1 gap-2">
+                <label class="flex items-center justify-between p-3 border border-borderline cursor-pointer hover:border-ember transition-colors">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="zone" value="waterfront" checked onchange="recalc()" class="accent-ember">
+                    <span class="text-sm font-medium">Nile Front Edge (Open Air)</span>
+                  </div>
+                  <span class="text-xs text-sand font-mono">Prime Sunset</span>
+                </label>
+                <label class="flex items-center justify-between p-3 border border-borderline cursor-pointer hover:border-ember transition-colors">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="zone" value="pergola" onchange="recalc()" class="accent-ember">
+                    <span class="text-sm font-medium">Private Shaded Pergola</span>
+                  </div>
+                  <span class="text-xs text-sand font-mono">Family / Quiet</span>
+                </label>
+                <label class="flex items-center justify-between p-3 border border-borderline cursor-pointer hover:border-ember transition-colors">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="zone" value="hearth" onchange="recalc()" class="accent-ember">
+                    <span class="text-sm font-medium">Indoor Hearth Lounge</span>
+                  </div>
+                  <span class="text-xs text-sand font-mono">Climate Controlled</span>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-sand mb-2 font-medium">3. Curated Tasting Tier</label>
+              <select id="experience-tier" onchange="recalc()" class="w-full p-3 bg-canvas border border-borderline text-sm font-medium focus:border-ember focus:outline-none">
+                <option value="signature">The Nile Breeze Feast (Mix Grill, 4 Mezze, Fresh Bread) — 650 EGP / person</option>
+                <option value="butcher">Sultan Charcoal Reserve (Ribeye, Lamb Chops, Sea Bass) — 980 EGP / person</option>
+                <option value="sunset">Sunset Tapas &amp; Mocktails (Light Mezze, Kebabs, Juices) — 480 EGP / person</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-sand mb-2 font-medium">4. Enhancements</label>
+              <div class="space-y-2 text-sm">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="opt-shisha" onchange="recalc()" class="accent-ember">
+                  <span>Premium Fresh Fruit Shisha on the Terrace (+160 EGP)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="opt-dessert" onchange="recalc()" class="accent-ember">
+                  <span>Kunafa Crisp &amp; Arabic Coffee Service (+120 EGP/person)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Summary Card -->
+          <div class="border border-borderline p-6 flex flex-col justify-between bg-black/[0.02]">
+            <div class="space-y-4">
+              <div class="flex justify-between items-baseline border-b border-borderline pb-4">
+                <span class="text-xs uppercase tracking-[0.2em] font-semibold text-sand">Reservation Summary</span>
+                <span class="text-[11px] uppercase tracking-wider text-emerald-600 font-semibold">Instant Confirmation</span>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between text-ink/80">
+                  <span>Party:</span>
+                  <span id="summary-guests" class="font-medium">2 Guests</span>
+                </div>
+                <div class="flex justify-between text-ink/80">
+                  <span>Selected Area:</span>
+                  <span id="summary-zone" class="font-medium">Nile Front Edge</span>
+                </div>
+                <div class="flex justify-between text-ink/80">
+                  <span>Package:</span>
+                  <span id="summary-package" class="font-medium">The Nile Breeze Feast</span>
+                </div>
+                <div class="flex justify-between text-ink/80">
+                  <span>Extras:</span>
+                  <span id="summary-extras" class="font-medium text-xs text-right max-w-[160px]">None</span>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-borderline">
+                <span class="text-[11px] uppercase tracking-wider text-sand block">Estimated Total (Excl. Tax &amp; Service)</span>
+                <div class="font-serif text-4xl font-light text-ember mt-1">
+                  <span id="estimated-price">1,300</span> <span class="text-base text-ink font-sans font-normal">EGP</span>
+                </div>
+                <p class="text-[11px] text-sand mt-1">Pay upon arrival. No upfront deposit required for standard tables.</p>
+              </div>
+            </div>
+
+            <div class="pt-6">
+              <button onclick="bookEstimatedTable()" class="w-full py-4 bg-ink text-canvas hover:bg-ember transition-all duration-300 font-semibold text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-2">
+                <span>Send Booking Request to WhatsApp</span>
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+              </button>
+              <p class="text-center text-[10px] text-sand mt-2">Fast response via Maadi Front Desk within 10 minutes</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corniche Location & Provenance -->
+  <section id="contact" class="py-24 border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sand">The Corniche Landmark</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-light">Easy Access on Maadi's Most Celebrated Stretch</h2>
+          <p class="text-sm text-ink/80 leading-relaxed font-light">
+            Nestled on the serene Corniche El Nile in Maadi, our grill is shielded from the urban rush, providing quiet breezes and front-row seats to Cairo's traditional feluccas cruising at dusk.
+          </p>
+
+          <div class="space-y-4 pt-4 text-sm">
+            <div class="flex items-start gap-4">
+              <i data-lucide="map-pin" class="w-5 h-5 text-ember shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold">Corniche El Nile, Maadi, Cairo, Egypt</p>
+                <p class="text-xs text-sand">Direct Nile promenade frontage with private parking and valet attendants.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <i data-lucide="clock" class="w-5 h-5 text-ember shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold">Daily 12:00 PM – 12:00 Midnight</p>
+                <p class="text-xs text-sand">Lunch, Sunset Golden Hour &amp; Midnight Charcoal Suppers.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <i data-lucide="phone" class="w-5 h-5 text-ember shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold">+20 102 488 9120</p>
+                <p class="text-xs text-sand">Direct telephone reservations and private party coordination.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <i data-lucide="mail" class="w-5 h-5 text-ember shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold">nilebreeze.maadi@gmail.com</p>
+                <p class="text-xs text-sand">Corporate event catering &amp; buyout inquiries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map / Visual Frame -->
+        <div class="lg:col-span-6">
+          <div class="border border-borderline p-3 bg-canvas relative">
+            <div class="relative aspect-[16/10] overflow-hidden bg-neutral-800 flex items-center justify-center text-center p-8">
+              <img 
+                src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=1200&auto=format&fit=crop" 
+                alt="Nile at Dusk" 
+                class="absolute inset-0 w-full h-full object-cover opacity-60 filter saturate-50"
+              />
+              <div class="relative z-10 space-y-3 text-white max-w-sm">
+                <i data-lucide="compass" class="w-8 h-8 text-ember mx-auto"></i>
+                <h4 class="font-serif text-2xl font-light">Navigating to Nile Breeze</h4>
+                <p class="text-xs text-white/80">Minutes from Maadi Grand Mall and Degla, conveniently positioned right on the riverbank.</p>
+                <a href="https://maps.google.com/?q=Corniche+El+Nile+Maadi+Cairo+Egypt" target="_blank" rel="noopener" class="inline-block px-5 py-2.5 bg-canvas text-ink text-[11px] uppercase tracking-widest font-semibold hover:bg-ember hover:text-white transition-colors">
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Footer -->
+  <footer class="py-16 border-t border-borderline bg-canvas">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="space-y-2 text-center md:text-left">
+        <div class="font-serif text-2xl tracking-widest uppercase">Nile Breeze Grill</div>
+        <p class="text-xs text-sand">Corniche El Nile, Maadi • The Art of Authentic Charcoal Dining</p>
+      </div>
+      <div class="flex items-center gap-6 text-xs uppercase tracking-widest font-medium text-sand">
+        <a href="tel:+201024889120" class="hover:text-ember transition-colors">Call: +20 102 488 9120</a>
+        <a href="mailto:nilebreeze.maadi@gmail.com" class="hover:text-ember transition-colors">nilebreeze.maadi@gmail.com</a>
+        <a href="#experience-builder" class="hover:text-ember transition-colors">Reservations</a>
+      </div>
+      <p class="text-[11px] text-sand/70">
+        &copy; 2025 Nile Breeze Grill. Designed for Maadi's discerning riverfront diners.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Quick Floating Reservation Pill for Mobile/Desktop -->
+  <aside class="fixed bottom-6 right-6 z-40">
+    <a href="https://wa.me/201024889120?text=Hello%20Nile%20Breeze%20Grill,%20I%20would%20like%20to%20inquire%20about%20a%20table" target="_blank" rel="noopener" class="group flex items-center gap-3 px-5 py-3.5 bg-ink text-canvas hover:bg-ember shadow-2xl transition-all duration-300 rounded-none border border-white/20">
+      <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 group-hover:text-white transition-colors"></i>
+      <span class="text-xs uppercase tracking-widest font-semibold">WhatsApp Concierge</span>
+    </a>
+  </aside>
+
+  <script>
+    // Initialize Lucide Icons
+    if (window.lucide) { lucide.createIcons(); }
+
+    // Reading progress tracker
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height);
+      const bar = document.getElementById('progress-bar');
+      if (bar) bar.style.transform = `scaleX(${scrolled})`;
+    });
+
+    // Theme Switcher
+    function setTheme(name) {
+      if (name === 'alabaster') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', name);
+      }
+    }
+
+    // Menu Database
+    const menuData = {
+      grills: [
+        { name: "Reyash Dâni (Smoked Lamb Chops)", desc: "Charcoal-seared prime Australian lamb, infused with fresh rosemary, pomegranate molasses, and charred shallots.", price: "440 EGP", badge: "Signature" },
+        { name: "Nile Breeze Mixed Grill Platter", desc: "Kofta baladi, tender shish tawook, beef tenderloin kebab, grilled over citrus wood embers with roasted chili.", price: "480 EGP", badge: "Guest Favorite" },
+        { name: "Dry-Aged Ribeye on the Bone", desc: "400g Egyptian grain-fed beef, charred crust, smoked sea salt flakes, roasted garlic marrow butter.", price: "680 EGP", badge: "Reserve" },
+        { name: "Spiced Baladi Veal Kofta", desc: "Hand-chopped veal infused with fresh mint, sumac, and aged suet, served over house flatbread.", price: "320 EGP", badge: "Classic" }
+      ],
+      mezze: [
+        { name: "Smoked Mutabbal & Walnut Oil", desc: "Fire-roasted eggplants blended with sesame tahini, crushed toasted walnuts, and cold-pressed olive oil.", price: "120 EGP", badge: "Vegetarian" },
+        { name: "Vine Leaves with Lamb Rib Morsels", desc: "Tender Egyptian grape leaves slow-simmered with lemon juice, dry mint, and bone-in lamb scraps.", price: "180 EGP", badge: "Slow-Cooked" },
+        { name: "Crispy Halloumi & Fig Jam", desc: "Pan-seared Cypriot cheese, spicy honeycomb, black sesame seeds, wild rocket leaves.", price: "160 EGP", badge: "Artisanal" },
+        { name: "Warm Stone-Oven Baladi Bread Basket", desc: "Freshly baked puffy bread with whipped za'atar butter and crushed green olives.", price: "65 EGP", badge: "Fresh Daily" }
+      ],
+      seafood: [
+        { name: "Charred Nile Perch Fillet (Qarmout)", desc: "Fresh local catch seared skin-down, coriander seed crust, cumin garlic glaze, and tahini drizzle.", price: "360 EGP", badge: "Nile Catch" },
+        { name: "Red Sea Jumbo Prawns on Skewers", desc: "Charcoal flame grilled, tossed with preserved lemon, Aleppo pepper, and smoked butter.", price: "560 EGP", badge: "Prime" },
+        { name: "Sayadeya Style Rice Bowl", desc: "Caramelized onion fragrant long grain rice with toasted pine nuts and crispy shallots.", price: "110 EGP", badge: "Side" }
+      ],
+      elixirs: [
+        { name: "Karkadeh Sunset Spritz", desc: "Cold-brewed Upper Egyptian hibiscus, crushed mint, fresh lime juice, sparkling soda water.", price: "85 EGP", badge: "Zero-Proof" },
+        { name: "Smoked Cardamom Arabic Coffee", desc: "Traditional brass ibrik brew served with Medjool dates and tahini dip.", price: "70 EGP", badge: "Ritual" },
+        { name: "Crispy Pistachio Kunafa Tart", desc: "Warm shredded pastry stuffed with clotted cream (eshta), orange blossom syrup, pulverized Aleppo pistachios.", price: "150 EGP", badge: "Dessert" }
+      ]
+    };
+
+    function filterMenu(category) {
+      // update button styles
+      document.querySelectorAll('.menu-tab-btn').forEach(btn => {
+        btn.classList.remove('text-ink', 'border-ember');
+        btn.classList.add('text-sand', 'border-transparent');
+      });
+      const activeBtn = document.getElementById(`btn-${category}`);
+      if (activeBtn) {
+        activeBtn.classList.add('text-ink', 'border-ember');
+        activeBtn.classList.remove('text-sand', 'border-transparent');
+      }
+
+      const container = document.getElementById('menu-container');
+      const items = menuData[category] || [];
+      
+      container.innerHTML = items.map(item => `
+        <div class="border-b border-borderline pb-6 group">
+          <div class="flex justify-between items-baseline mb-2">
+            <div class="flex items-center gap-3">
+              <h4 class="font-serif text-2xl font-normal group-hover:text-ember transition-colors">${item.name}</h4>
+              ${item.badge ? `<span class="text-[9px] uppercase tracking-widest px-2 py-0.5 bg-black/5 text-sand">${item.badge}</span>` : ''}
+            </div>
+            <span class="font-sans text-sm font-semibold tracking-wider text-ink ml-4 shrink-0">${item.price}</span>
+          </div>
+          <p class="text-xs text-sand leading-relaxed font-light">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // Initial menu load
+    filterMenu('grills');
+
+    // Concierge Table Estimator State
+    let guests = 2;
+
+    function adjustGuests(delta) {
+      guests = Math.max(1, Math.min(16, guests + delta));
+      document.getElementById('guest-count').innerText = `${guests} Guest${guests > 1 ? 's' : ''}`;
+      recalc();
+    }
+
+    function recalc() {
+      const tierSelect = document.getElementById('experience-tier');
+      const tierValue = tierSelect.value;
+      const zoneRadio = document.querySelector('input[name="zone"]:checked');
+      const zone = zoneRadio ? zoneRadio.value : 'waterfront';
+      
+      const shishaChecked = document.getElementById('opt-shisha').checked;
+      const dessertChecked = document.getElementById('opt-dessert').checked;
+
+      let perPerson = 650;
+      let packageName = "The Nile Breeze Feast";
+
+      if (tierValue === 'butcher') {
+        perPerson = 980;
+        packageName = "Sultan Charcoal Reserve";
+      } else if (tierValue === 'sunset') {
+        perPerson = 480;
+        packageName = "Sunset Tapas & Mocktails";
+      }
+
+      let zoneName = "Nile Front Edge";
+      if (zone === 'pergola') zoneName = "Private Pergola";
+      if (zone === 'hearth') zoneName = "Indoor Hearth Lounge";
+
+      let extrasTotal = 0;
+      const extrasList = [];
+      if (shishaChecked) {
+        extrasTotal += 160;
+        extrasList.push("Fruit Shisha");
+      }
+      if (dessertChecked) {
+        extrasTotal += (120 * guests);
+        extrasList.push(`Kunafa (${guests}x)`);
+      }
+
+      const total = (perPerson * guests) + extrasTotal;
+
+      document.getElementById('summary-guests').innerText = `${guests} Guest${guests > 1 ? 's' : ''}`;
+      document.getElementById('summary-zone').innerText = zoneName;
+      document.getElementById('summary-package').innerText = packageName;
+      document.getElementById('summary-extras').innerText = extrasList.length ? extrasList.join(', ') : 'None';
+      document.getElementById('estimated-price').innerText = total.toLocaleString();
+    }
+
+    function bookEstimatedTable() {
+      const guestsText = document.getElementById('summary-guests').innerText;
+      const zone = document.getElementById('summary-zone').innerText;
+      const pkg = document.getElementById('summary-package').innerText;
+      const price = document.getElementById('estimated-price').innerText;
+      
+      const text = encodeURIComponent(
+        `Hello Nile Breeze Grill (Maadi Corniche),\nI would like to book a table:\n• Guests: ${guestsText}\n• Zone: ${zone}\n• Package: ${pkg}\n• Est. Total: ${price} EGP\n\nPlease let me know availability for tonight / upcoming sunset.`
+      );
+      window.open(`https://wa.me/201024889120?text=${text}`, '_blank');
+    }
+
+    // GSAP Scroll Animations (with fallback)
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('h1', { opacity: 0, y: 30, duration: 1.1, ease: 'power3.out' });
+        gsap.from('#concept h2, #concept p', {
+          scrollTrigger: { trigger: '#concept', start: 'top 80%' },
+          opacity: 0,
+          y: 25,
+          duration: 0.9,
+          stagger: 0.15,
+          ease: 'power3.out'
+        });
+      }
+    });
+  </script>
+</body>
+</html>
